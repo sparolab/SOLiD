@@ -27,7 +27,11 @@ if(NOT solid_FOUND AND NOT TARGET solid::backend)
   set(BUILD_SOLID_VERIFY OFF CACHE BOOL "" FORCE)
   set(SOLID_BUILD_BACKEND ON CACHE BOOL "" FORCE)
   set(SOLID_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+  # Static, linked into solid_node: ament_package() caches BUILD_SHARED_LIBS=ON at the end of the first configure,
+  # so without this a reconfigure builds libsolid_backend.so, which is not installed (solid_node then fails to load).
+  set(BUILD_SHARED_LIBS OFF)
   add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../cpp ${CMAKE_CURRENT_BINARY_DIR}/solid EXCLUDE_FROM_ALL)
+  unset(BUILD_SHARED_LIBS)
 endif()
 set(SOLID_CONFIG_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../config)
 
